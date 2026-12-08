@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://cassiauvalentin-glitch.github.io/menu-semanal/sitemap.xml

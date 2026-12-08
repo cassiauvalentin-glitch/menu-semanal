@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menú semanal casero con lista de compras, gratis</title>
+<meta name="description" content="Elegí cuántos días y para cuántas personas: te arma el menú con recetas caseras argentinas y la lista de compras ya sumada por sector. Gratis y sin registrarte.">
+<link rel="canonical" href="https://cassiauvalentin-glitch.github.io/menu-semanal/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Menú semanal casero con lista de compras, gratis">
+<meta property="og:description" content="Elegí cuántos días y para cuántas personas: te arma el menú con recetas caseras argentinas y la lista de compras ya sumada por sector. Gratis y sin registrarte.">
+<meta property="og:url" content="https://cassiauvalentin-glitch.github.io/menu-semanal/">
+<meta property="og:locale" content="es_AR">
+<meta property="og:site_name" content="Menú semanal casero">
+<meta property="og:image" content="https://cassiauvalentin-glitch.github.io/menu-semanal/assets/og/inicio.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#33401f">
+<link rel="icon" href="https://cassiauvalentin-glitch.github.io/menu-semanal/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="https://cassiauvalentin-glitch.github.io/menu-semanal/apple-touch-icon.png">
+<link rel="stylesheet" href="./assets/estilo.css?v=2026-12-08">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Menú semanal casero con lista de compras","url":"https://cassiauvalentin-glitch.github.io/menu-semanal/","applicationCategory":"LifestyleApplication","operatingSystem":"Web","inLanguage":"es-AR","offers":{"@type":"Offer","price":"0","priceCurrency":"ARS"},"description":"Elegí cuántos días y para cuántas personas: te arma el menú con recetas caseras argentinas y la lista de compras ya sumada por sector. Gratis y sin registrarte.","image":"https://cassiauvalentin-glitch.github.io/menu-semanal/assets/og/inicio.png"}</script>
+</head>
+<body>
+<header class="cab"><div class="in">
+<a class="marca" href="./">Menú semanal <span>casero</span></a>
+<nav class="nav"><a href="./">Armar mi menú</a><a href="./menu-semanal-saludable-argentino/">Menú de ejemplo</a><a href="./que-comer-despues-de-las-fiestas/">Después de las fiestas</a><a href="./cenas-livianas-de-verano/">Cenas de verano</a></nav>
+</div></header>
+<main>
+<h1>Menú semanal casero con lista de compras</h1>
+
+<p class="bajada">Elegís cuántos días y para cuántas personas. Te arma el menú con comida casera de acá y la lista de compras ya sumada, ordenada por sector.</p>
+<p class="nota">🔒 Se arma en tu teléfono o compu: no te pide datos, no guarda nada y no hace falta registrarse.</p>
+
+<div class="gen">
+<fieldset>
+<legend>1. ¿Cuántos días?</legend>
+<div class="op">
+<label><input type="radio" name="dias" value="3"><span>3</span></label>
+<label><input type="radio" name="dias" value="4"><span>4</span></label>
+<label><input type="radio" name="dias" value="5"><span>5</span></label>
+<label><input type="radio" name="dias" value="6"><span>6</span></label>
+<label><input type="radio" name="dias" value="7" checked><span>7</span></label>
+</div>
+</fieldset>
+
+<fieldset>
+<legend>2. ¿Para cuántas personas?</legend>
+<div class="cant">
+<button type="button" id="menos" aria-label="Una persona menos">−</button>
+<input type="number" id="personas" value="2" min="1" max="10" inputmode="numeric" aria-label="Cantidad de personas">
+<button type="button" id="mas" aria-label="Una persona más">+</button>
+</div>
+</fieldset>
+
+<fieldset>
+<legend>3. ¿Qué comidas?</legend>
+<div class="op">
+<label><input type="radio" name="comidas" value="ac" checked><span>Almuerzo y cena</span></label>
+<label><input type="radio" name="comidas" value="c"><span>Solo cenas</span></label>
+<label><input type="radio" name="comidas" value="todo"><span>Las 4 comidas</span></label>
+</div>
+</fieldset>
+
+<fieldset class="chk">
+<legend>4. Si querés, afiná</legend>
+<label><input type="checkbox" id="veg"> Vegetariano (sin carne, pollo ni pescado)</label>
+<label><input type="checkbox" id="rapido"> Solo platos de 20 minutos o menos</label>
+</fieldset>
+
+<button class="boton" id="armar" type="button">Armar mi menú</button>
+</div>
+
+<div id="resultado" class="oculto">
+<h2 id="titulo-menu">Tu menú</h2>
+<p id="sub-menu" class="chico"></p>
+<div id="menu"></div>
+<p class="acciones"><button class="boton sec" id="otro" type="button">Armar otro menú distinto</button></p>
+<p class="nota noimp"><strong>¿Y cómo se hace cada plato?</strong> En «Ingredientes» ves qué lleva y cuánto. El paso a paso de cada receta está en el libro Liviana 28. Para probar, hay recetas completas en <a href="menu-semanal-saludable-argentino/">el menú de ejemplo</a> y en <a href="cenas-livianas-de-verano/">las cenas de verano</a>.</p>
+
+<div id="antes"></div>
+
+<h2>Tu lista de compras</h2>
+<p id="sub-lista" class="chico"></p>
+<div id="lista"></div>
+<p class="acciones">
+<button class="boton" id="copiar-lista" type="button">Copiar la lista</button>
+<button class="boton wa" id="wa-lista" type="button">Mandármela por WhatsApp</button>
+<button class="boton sec" id="copiar-todo" type="button">Copiar menú y lista</button>
+<button class="boton sec" id="imprimir" type="button">Imprimir</button>
+<span id="copiado" class="ok" role="status"></span>
+</p>
+<p class="chico noimp">Las cantidades están redondeadas para arriba, para que no falte nada. Revisá qué tenés en casa antes de salir.</p>
+
+<div class="cta tienda">
+<strong>¿Querés las 4 semanas ya resueltas?</strong>
+Liviana 28 es el libro de donde salen estas recetas: 28 días de menú con desayuno, almuerzo, merienda y cena, 4 listas de compras, qué cocinar el domingo para tener la semana adelantada y 157 recetas con su paso a paso. AR$ 14.900, pago único. Te llega al mail y tiene garantía de 30 días.
+<br><a class="boton" href="https://liviana28.impultienda.ar/?utm_source=menu-semanal&utm_medium=organico&utm_campaign=menu-armado">Ver Liviana 28 en la tienda</a>
+</div>
+</div>
+
+<h2>Cómo usarlo</h2>
+<ol>
+<li>Elegí los días, cuántos son en casa y qué comidas querés resolver.</li>
+<li>Tocá <strong>Armar mi menú</strong>. Si un plato no te convence, tocá «Cambiar» y te propone otro.</li>
+<li>Bajá hasta la lista de compras: ya está sumada para todos los platos. Copiala, mandátela por WhatsApp o imprimila.</li>
+</ol>
+
+<h2>De dónde salen las recetas</h2>
+<p>Todos los platos son recetas del libro <strong>Liviana 28</strong>: comida casera con lo que hay en cualquier verdulería. Verdura de estación, legumbres, pollo, huevos, avena y arroz, con algo de carne y pescado. Sin harina de almendras ni ingredientes difíciles de conseguir.</p>
+<p>El generador usa 73 de las 157 recetas del libro: las que se pueden cocinar en el día, sin haber dejado bases preparadas el domingo. Las cantidades se ajustan solas a la cantidad de personas que elijas.</p>
+
+<h2>Preguntas frecuentes</h2>
+<h3>¿Es gratis?</h3>
+<p>Sí. Armás todos los menús que quieras, sin registrarte y sin dejar tu mail.</p>
+<h3>¿Guarda mis datos?</h3>
+<p>No. El menú se arma en tu teléfono: el sitio no te pide datos, no usa cookies y no guarda nada. Si cerrás la pestaña, el menú se pierde; por eso están los botones para copiarlo o imprimirlo.</p>
+<h3>¿Es una dieta?</h3>
+<p>No. Es un menú de comida casera para que tengas resuelto qué se come y qué hay que comprar. No cuenta calorías ni promete resultados. Si necesitás un plan a tu medida, eso lo arma un nutricionista.</p>
+<h3>¿Puedo armarlo para toda la familia?</h3>
+<p>Sí, de 1 a 10 personas. Las cantidades de cada plato y la lista de compras se ajustan solas.</p>
+<h3>¿Qué diferencia hay con el libro?</h3>
+<p>Acá tenés el menú, los ingredientes y la lista de compras. El libro suma el paso a paso de las 157 recetas, cuatro semanas ya organizadas para que lo que sobra de una cena sea el almuerzo de otro día, y la tarde de domingo en la que dejás cocidas las bases de la semana.</p>
+
+<h2>Más ideas</h2>
+<ul>
+<li><a href="menu-semanal-saludable-argentino/">Menú semanal saludable argentino: 7 días con lista de compras</a></li>
+<li><a href="que-comer-despues-de-las-fiestas/">Qué comer después de las fiestas</a></li>
+<li><a href="cenas-livianas-de-verano/">Cenas livianas de verano: 10 ideas sin prender el horno</a></li>
+</ul>
+<p><button class="boton wa compartir" type="button">Pasárselo a alguien por WhatsApp</button></p>
+
+<div class="cta tienda">
+<strong>El libro completo: Liviana 28</strong>
+28 días de menú, 4 listas de compras, la tarde de domingo paso a paso y 157 recetas con su preparación. AR$ 14.900, pago único. Te llega al mail y tiene garantía de 30 días.
+<br><a class="boton" href="https://liviana28.impultienda.ar/?utm_source=menu-semanal&utm_medium=organico&utm_campaign=inicio">Ver Liviana 28 en la tienda</a>
+</div>
+
+
+</main>
+<footer class="pie"><div class="in">
+Las recetas son del libro <a href="https://liviana28.impultienda.ar/?utm_source=menu-semanal&utm_medium=organico&utm_campaign=pie">Liviana 28</a>, una guía de cocina casera y organización. No es un plan nutricional a medida ni reemplaza la indicación de tu médico o nutricionista. Si tenés una condición de salud, consultá antes de cambiar tu alimentación.<br>
+<a href="./">Armar mi menú gratis</a> · Este sitio no guarda datos ni usa cookies.
+</div></footer>
+<script src="assets/datos.js?v=2026-12-08"></script>
+<script src="assets/menu.js?v=2026-12-08"></script>
+<script src="assets/app.js?v=2026-12-08"></script>
+</body>
+</html>
